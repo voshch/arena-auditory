@@ -397,7 +397,7 @@ class SoundPropagationVisualizer(ArenaMixinNode):
             for boundary in room.boundary:
                 sx, sy = boundary.start
                 ex, ey = boundary.end
-                walls.points.extend(  # pyright: ignore[reportAttributeAccessIssue]
+                walls.points.extend(
                     [
                         Point(x=sx, y=sy, z=0.0),
                         Point(x=ex, y=ey, z=0.0),

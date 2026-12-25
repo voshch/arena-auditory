@@ -166,7 +166,7 @@ class HumanEmitterNode(ArenaMixinNode):
         fill.lifetime = MARKER_LIFETIME
         fill.color = ColorRGBA(r=r, g=g, b=b, a=0.3)
         for left, right in itertools.pairwise(arc):
-            fill.points.extend([apex, left, right])  # pyright: ignore[reportAttributeAccessIssue]
+            fill.points.extend([apex, left, right])
 
         outline = Marker()
         outline.header = fill.header

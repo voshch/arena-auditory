@@ -240,7 +240,7 @@ class SoundPropagationNode(ArenaMixinNode):
         self.create_timer(CONTINUOUS_FLUSH_PERIOD_S, self._flush_continuous)
         self.create_timer(MARKER_PERIOD_S, self._publish_markers)
         self.wall_timer(RESULT_PERIOD_S, self._drain_results)
-        self.create_timer(self.conf.Diagnostics.PERIOD_S.value, lambda: self.get_logger().debug(self._cache_summary or self._propagator.cache_summary()))
+        self.create_timer(self.conf.Diagnostics.PERIOD_S.value, self._log_cache_summary)
 
         self.add_param_callback(self._params.ENABLED.name, self._on_enabled)
         self.add_param_callback(self._listener_id.name, self._on_listener_selected)
@@ -665,6 +665,9 @@ class SoundPropagationNode(ArenaMixinNode):
         if not self._params.ENABLED.value or not msg.source.kind.strip():
             return
         self._pending_continuous[msg.source.id] = msg
+
+    def _log_cache_summary(self) -> None:
+        self.get_logger().debug(self._cache_summary or self._propagator.cache_summary())
 
     def _flush_continuous(self) -> None:
         """Propagate pending continuous sources until CONTINUOUS_FLUSH_BUDGET_S has passed, the rest stay pending."""

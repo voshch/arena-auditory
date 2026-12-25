@@ -130,7 +130,8 @@ class RobotEmitterNode(ArenaMixinNode):
 
     def _publish(self) -> None:
         for name, robot in self._robots.items():
-            if robot.stamp is None:
+            stamp = robot.stamp
+            if stamp is None:
                 continue
             moving = self._moving(robot)
             if moving != robot.moving:
@@ -142,13 +143,13 @@ class RobotEmitterNode(ArenaMixinNode):
                     robot.inactive_left = INACTIVE_REPEATS
                     self._clear_markers(robot)
             if moving:
-                self._publish_source(robot, active=True)
+                self._publish_source(robot, stamp, active=True)
                 self._publish_markers(robot)
             elif robot.inactive_left > 0:
                 robot.inactive_left -= 1
-                self._publish_source(robot, active=False)
+                self._publish_source(robot, stamp, active=False)
 
-    def _publish_source(self, robot: _Robot, *, active: bool) -> None:
+    def _publish_source(self, robot: _Robot, stamp: Time, *, active: bool) -> None:
         try:
             asset, variant = self._select(robot)
             kind = self._library.kind(MOTOR)
@@ -175,7 +176,7 @@ class RobotEmitterNode(ArenaMixinNode):
             state=robot.state,
         )
         msg = ContinuousAudioSourceState(source=source.to_msg())
-        msg.header.stamp = robot.stamp
+        msg.header.stamp = stamp
         msg.header.frame_id = robot.binding.base_frame
         self._source_publisher.publish(msg)
 
@@ -209,7 +210,7 @@ class RobotEmitterNode(ArenaMixinNode):
         fill.color = ColorRGBA(r=r, g=g, b=b, a=0.28)
         fill.lifetime = Duration(sec=lifetime_ns // NS_PER_S, nanosec=lifetime_ns % NS_PER_S)
         for left, right in itertools.pairwise(arc):
-            fill.points.extend([apex, left, right])  # pyright: ignore[reportAttributeAccessIssue]
+            fill.points.extend([apex, left, right])
 
         outline = Marker()
         outline.header = fill.header
@@ -237,7 +238,7 @@ class RobotEmitterNode(ArenaMixinNode):
             marker.ns = namespace
             marker.id = base_id + index
             marker.action = Marker.DELETE
-            markers.markers.append(marker)  # pyright: ignore[reportAttributeAccessIssue]
+            markers.markers.append(marker)
         robot.marker_publisher.publish(lambda: markers)
 
 
