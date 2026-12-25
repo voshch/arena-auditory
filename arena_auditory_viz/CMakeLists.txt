@@ -10,15 +10,20 @@ find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rviz_common REQUIRED)
+if(TARGET Qt6::Core)
+  set(QT_VERSION_MAJOR 6)
+else()
+  set(QT_VERSION_MAJOR 5)
+endif()
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Widgets)
 find_package(rviz_default_plugins REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(rcl_interfaces REQUIRED)
 find_package(arena_auditory_msgs REQUIRED)
 find_package(arena_runtime_msgs REQUIRED)
-find_package(Qt5 REQUIRED COMPONENTS Widgets)
 
 set(CMAKE_AUTOMOC ON)
-qt5_wrap_cpp(MOC_FILES
+cmake_language(CALL qt${QT_VERSION_MAJOR}_wrap_cpp MOC_FILES
   include/arena_auditory_viz/auditory_panel.hpp
   include/arena_auditory_viz/spawn_sound_tool.hpp
   include/arena_auditory_viz/spawn_microphone_tool.hpp
@@ -33,18 +38,18 @@ target_include_directories(arena_auditory_viz PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
-ament_target_dependencies(arena_auditory_viz
-  rclcpp
-  std_msgs
-  pluginlib
-  rviz_common
-  rviz_default_plugins
-  geometry_msgs
-  rcl_interfaces
-  arena_auditory_msgs
-  arena_runtime_msgs
+target_link_libraries(arena_auditory_viz
+  rclcpp::rclcpp
+  pluginlib::pluginlib
+  rviz_common::rviz_common
+  rviz_default_plugins::rviz_default_plugins
+  ${std_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${rcl_interfaces_TARGETS}
+  ${arena_auditory_msgs_TARGETS}
+  ${arena_runtime_msgs_TARGETS}
+  Qt${QT_VERSION_MAJOR}::Widgets
 )
-target_link_libraries(arena_auditory_viz Qt5::Widgets)
 
 install(TARGETS arena_auditory_viz
         EXPORT export_arena_auditory_viz
