@@ -78,7 +78,7 @@ class AcousticPlotDashboard:
         self._figure = plt.figure(figsize=(14.0, 8.5))
         manager = self._figure.canvas.manager
         assert manager is not None
-        manager.set_window_title("Arena pyroomacoustics diagnostics")
+        manager.set_window_title("Pyroomacoustics diagnostics")
         self._figure.suptitle("Waiting for an acoustic RIR")
         if interactive:
             plt.show(block=False)
