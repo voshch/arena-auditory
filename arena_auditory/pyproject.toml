@@ -3,23 +3,23 @@ name = "arena_auditory"
 version = "0.0.0"
 dependencies = [
     "attrs",
-    "matplotlib",
-    "mcap",
-    "mcap-ros2-support",
-    "numpy",
-    "pillow",
-    "polars",
-    "pyarrow",
-    "pyroomacoustics>=0.10.1",
-    "pyyaml",
-    "scipy",
-    "shapely",
-    "sounddevice>=0.5.5",
+    "matplotlib~=3.11,<3.13",
+    "mcap~=1.7",
+    "mcap-ros2-support~=0.7.0",
+    "numpy~=2.5",
+    "pillow>=13.0,<14",
+    "polars~=2.2",
+    "pyarrow>=27.0,<28",
+    "pyroomacoustics~=0.11.1",
+    "pyyaml>=6.0,<7",
+    "scipy~=1.18",
+    "shapely~=2.2",
+    "sounddevice~=0.5.6",
 ]
 dynamic = ["description", "license", "maintainers", "scripts", "entry-points"]
 
 [project.optional-dependencies]
-test = ["pytest>=7"]
+test = ["pytest~=9.2"]
 
 [tool.uv]
 package = false
